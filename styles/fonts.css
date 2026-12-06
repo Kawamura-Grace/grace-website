@@ -1,0 +1,47 @@
+/*
+  書体は npm の @fontsource から配信する（ビルド時に Google Fonts へ取りに行かない）。
+  next/font/google は、返ってきたURLに拡張子が無いとビルドが落ちるため置き換えた（2026-12-06）。
+  ウェイトとスタイルは置き換え前の next/font の指定と同じ。
+  CSS・Tailwind・インラインstyle は var(--font-xxx) で参照する。
+*/
+
+/* 書体の読み込み前と、書体に無い文字の代替。数値は置き換え前に next/font が生成していた値 */
+@font-face {
+  font-family: 'Cormorant Garamond Fallback';
+  src: local('Times New Roman');
+  ascent-override: 95.27%;
+  descent-override: 29.59%;
+  line-gap-override: 0%;
+  size-adjust: 96.98%;
+}
+@font-face {
+  font-family: 'Noto Serif JP Fallback';
+  src: local('Times New Roman');
+  ascent-override: 95.82%;
+  descent-override: 23.81%;
+  line-gap-override: 0%;
+  size-adjust: 120.12%;
+}
+@font-face {
+  font-family: 'Noto Sans JP Fallback';
+  src: local('Arial');
+  ascent-override: 110.73%;
+  descent-override: 27.49%;
+  line-gap-override: 0%;
+  size-adjust: 104.76%;
+}
+@font-face {
+  font-family: 'Shippori Mincho Fallback';
+  src: local('Times New Roman');
+  ascent-override: 98.59%;
+  descent-override: 24.48%;
+  line-gap-override: 0%;
+  size-adjust: 117.66%;
+}
+
+:root {
+  --font-cormorant: 'Cormorant Garamond', 'Cormorant Garamond Fallback';
+  --font-noto-serif: 'Noto Serif JP', 'Noto Serif JP Fallback';
+  --font-noto-sans: 'Noto Sans JP', 'Noto Sans JP Fallback';
+  --font-shippori: 'Shippori Mincho', 'Shippori Mincho Fallback';
+}

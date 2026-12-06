@@ -2,8 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Google Fonts — next/font で最適化読み込みするため、このimportはローカル開発用 */
-/* 本番は app/layout.tsx の next/font/google で読み込む */
+/* 書体は app/layout.tsx で @fontsource を読み込み、styles/fonts.css で変数を定義する */
 
 :root {
   /* 仕様書 2.1 カラートークン */
