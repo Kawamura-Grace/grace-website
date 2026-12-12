@@ -1,66 +1,42 @@
 import type { Metadata } from 'next'
-import { Cormorant_Garamond, Noto_Serif_JP, Noto_Sans_JP, Shippori_Mincho } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/react'
 import Script from 'next/script'
-import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE } from '@/lib/seo'
+import { SITE_URL, SITE_NAME, OG_IMAGES, HOME_TITLE } from '@/lib/seo'
+// 書体の読み込みと --font-xxx の定義（詳細は styles/fonts.css）
+import '@fontsource/cormorant-garamond/300.css'
+import '@fontsource/cormorant-garamond/400.css'
+import '@fontsource/cormorant-garamond/500.css'
+import '@fontsource/cormorant-garamond/300-italic.css'
+import '@fontsource/cormorant-garamond/400-italic.css'
+import '@fontsource/cormorant-garamond/500-italic.css'
+import '@fontsource/noto-serif-jp/200.css'
+import '@fontsource/noto-serif-jp/300.css'
+import '@fontsource/noto-serif-jp/400.css'
+import '@fontsource/noto-sans-jp/400.css'
+import '@fontsource/noto-sans-jp/500.css'
+import '@fontsource/shippori-mincho/400.css'
+import '@fontsource/shippori-mincho/500.css'
+import '../styles/fonts.css'
 import '../styles/globals.css'
 
-// 書体は下の変数（--font-cormorant など）を CSS・Tailwind・インラインstyle の
-// font-family で var(--font-xxx) として参照する（2026-10-13：以前は書体名の直書きで
-// 読み込まれず Georgia / OS明朝で表示されていた）。
-// パフォーマンス（2026-08-29）：preload:false で <link rel="preload"> の一斉ダウンロードは止めている。
-const cormorant = Cormorant_Garamond({
-  subsets: ['latin'],
-  weight: ['300', '400', '500'],
-  style: ['normal', 'italic'],
-  variable: '--font-cormorant',
-  display: 'swap',
-  preload: false,
-})
-
-const notoSerif = Noto_Serif_JP({
-  subsets: ['latin'],
-  weight: ['200', '300', '400'],
-  variable: '--font-noto-serif',
-  display: 'swap',
-  preload: false,
-})
-
-const notoSans = Noto_Sans_JP({
-  subsets: ['latin'],
-  weight: ['400', '500'],
-  variable: '--font-noto-sans',
-  display: 'swap',
-  preload: false,
-})
-
-// cinematic-b 本文フォント
-const shippori = Shippori_Mincho({
-  subsets: ['latin'],
-  weight: ['400', '500'],
-  variable: '--font-shippori',
-  display: 'swap',
-  preload: false,
-})
-
 export const metadata: Metadata = {
-  title: 'Grace｜春日井のパティスリー',
+  title: HOME_TITLE,
   description: '美しい暮らしには、お菓子がある。愛知・春日井のパティスリー、営業中。',
   metadataBase: new URL(SITE_URL),
   openGraph: {
-    title: 'Grace｜春日井のパティスリー',
+    title: HOME_TITLE,
     description: '美しい暮らしには、お菓子がある。愛知・春日井のパティスリー、営業中。',
     type: 'website',
     // 相対パスで指定し metadataBase で解決させる。ここはトップページ自身のURL。
     url: '/',
     siteName: SITE_NAME,
-    images: [{ url: DEFAULT_OG_IMAGE }],
+    images: [{ url: OG_IMAGES.home }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Grace｜春日井のパティスリー',
+    title: HOME_TITLE,
     description: '美しい暮らしには、お菓子がある。愛知・春日井のパティスリー、営業中。',
-    images: [DEFAULT_OG_IMAGE],
+    images: [OG_IMAGES.home],
   },
   icons: {
     icon: [{ url: '/favicon-32.png', sizes: '32x32', type: 'image/png' }],
@@ -81,11 +57,7 @@ const GA_ID = process.env.NEXT_PUBLIC_GA_ID
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="ja"
-      data-phase="day"
-      className={`${cormorant.variable} ${notoSerif.variable} ${notoSans.variable} ${shippori.variable}`}
-    >
+    <html lang="ja" data-phase="day">
       <body>
         {GA_ID && (
           <>

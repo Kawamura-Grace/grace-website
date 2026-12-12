@@ -32,6 +32,32 @@ export const SITE_NAME = 'Grace PÂTISSERIE'
 /** OGP画像の既定値（ページ固有の画像がない場合に使う） */
 export const DEFAULT_OG_IMAGE = '/logo-horizontal.png'
 
+/**
+ * 共有時の写真（1200×630）。public/og/ に自店撮影の写真から切り出して置く。
+ * 切り出しの元写真と範囲は PR 説明に記載。回転はしていない。
+ */
+export const OG_IMAGES = {
+  home: '/og/home.jpg',
+  christmas: '/og/christmas.jpg',
+  sweets: '/og/sweets.jpg',
+  gift: '/og/gift.jpg',
+} as const
+
+/**
+ * タイトル末尾の屋号。Googleビジネスプロフィールの店名「Grace PÂTISSERIE グレイス」にそろえる。
+ * 下層ページのタイトルは pageTitle() 経由で「◯◯ | Grace PÂTISSERIE グレイス」の形にする。
+ * 例外：/christmas と /recruit は「◯◯｜春日井 Grace PÂTISSERIE グレイス」（地名を入れるため）。
+ */
+export const TITLE_SUFFIX = 'Grace PÂTISSERIE グレイス'
+
+/** 下層ページのタイトルを組み立てる（例: pageTitle('店舗案内') → '店舗案内 | Grace PÂTISSERIE グレイス'） */
+export function pageTitle(label: string): string {
+  return `${label} | ${TITLE_SUFFIX}`
+}
+
+/** トップページのタイトル（屋号を先頭にして、何屋かを後ろに添える） */
+export const HOME_TITLE = 'Grace PÂTISSERIE グレイス｜春日井のケーキ・洋菓子店'
+
 type BuildPageMetadataInput = {
   /**
    * 自ページのパス。先頭スラッシュ付きで渡す（例: '/concept', '/journal/my-slug'）。

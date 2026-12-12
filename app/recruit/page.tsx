@@ -19,7 +19,7 @@ import { buildPageMetadata } from '@/lib/seo'
 // あわせて、従来欠落していた og:image / og:site_name もヘルパーが補う。
 const recruitMetadata = buildPageMetadata({
   path: '/recruit',
-  title: '採用情報｜Grace（グレイス）春日井のパティスリー',
+  title: '採用情報｜春日井 Grace PÂTISSERIE グレイス',
   description:
     '愛知・春日井のパティスリー「Grace」（2026年10月15日オープン）の採用情報。店舗マネージャー候補・製造販売スタッフ（契約社員／パート）を募集しています。',
 })

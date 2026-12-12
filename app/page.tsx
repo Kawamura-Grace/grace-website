@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { useXmasReservationOpen } from '@/lib/hooks/useXmasReservationOpen'
 import Image from 'next/image'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
@@ -28,14 +29,14 @@ const PHASES = {
 } as const
 
 // ============ ショーケースデータ ============
-const ITEMS = ['チーズケーキ', 'ショートケーキ', '季節のタルト', 'フィナンシェ', 'マドレーヌ']
+const ITEMS = ['チーズケーキ', 'ショートケーキ', '季節のタルト', 'シュークリーム', 'マドレーヌ']
 // 自店撮影の写真がある商品のみ設定する。undefined の商品は写真ブロックを出さない
 // （他店・ストック写真は使わない。正式な撮影素材の受領後に差し替える・2026-10-09方針）
 const IMGS: (string | undefined)[] = [
   '/photos/own_cheesecake6.jpg',
   '/photos/own_shortcake_hiki.jpg',
   undefined, // 季節のタルト
-  '/photos/own_financier.jpg', // フィナンシェ（10/13 自店撮影）
+  '/photos/own_choux.jpg', // シュークリーム（自店撮影。フィナンシェは焼き菓子の章で使用）
   undefined, // マドレーヌ（単品写真の撮影待ち。箱写真は両方入りのため使わない）
 ]
 // 表示フラグ：写真が入るまで非表示にしている（2026-10-13河村決裁）。
@@ -299,6 +300,7 @@ function ShopDtDd({ dt, dd }: { dt: string; dd: string }) {
 // ============ メインページ ============
 export default function HomePage() {
   const { phase } = usePhase()
+  const xmasOpen = useXmasReservationOpen()
   // 開業当日（2026-10-15・日本時間）だけ朝の案内を差し替える。SSRとの不一致を避けるためクライアントで判定
   const [isOpeningDay, setIsOpeningDay] = useState(false)
   useEffect(() => {
@@ -414,14 +416,16 @@ export default function HomePage() {
               href="/christmas"
             >
               Christmas Cake
-              <span className="date">クリスマスケーキ　予約受付中</span>
+              <span className="date">{xmasOpen ? 'クリスマスケーキ　予約受付中' : 'クリスマスケーキ　予約受付は終了しました'}</span>
               <span className="sub">お受け取り 12月22日（火）〜25日（金）</span>
             </a>
 
             {/* 店の種類（2026-10-14 追加） */}
-            <p className="hero-descriptor rise" data-d="4">
+            {/* ページの h1。店名は読み上げ・検索用に視覚的に隠して添える（見た目は従来の段落と同じ） */}
+            <h1 className="hero-descriptor rise" data-d="4">
+              <span className="sr-only">Grace PÂTISSERIE グレイス｜</span>
               春日井・朝宮町のテイクアウト専門パティスリー
-            </p>
+            </h1>
           </div>
 
           {/* スクロールキュー */}
@@ -759,8 +763,8 @@ export default function HomePage() {
           {/* タルトの章を隠している間は、ショートケーキ章（写真が右）と交互になるよう写真を左に置く */}
           <figure className={`rise${SHOW_SEASONAL_TART ? ' chapter-photo-rev' : ''}`} style={{ margin: 0, order: SHOW_SEASONAL_TART ? 2 : 0 }}>
             <Ph
-              src="/photos/own_gift_s.jpg"
-              alt="詰め合わせギフト（焼き菓子）"
+              src="/photos/own_gift_financier_bare.jpg"
+              alt="焼きたてのフィナンシェ"
               aspectRatio="4/5"
               isBand
               style={{ maxHeight: '74svh' }}

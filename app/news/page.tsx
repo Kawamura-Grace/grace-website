@@ -8,14 +8,14 @@ import { Tag } from '@/components/ui/Tag'
 import { getNewsPosts } from '@/lib/notion/news'
 import { formatDate } from '@/lib/utils/date'
 import type { NewsCategory } from '@/lib/notion/types'
-import { buildPageMetadata } from '@/lib/seo'
+import { buildPageMetadata, pageTitle } from '@/lib/seo'
 
 // ISR: 30分ごとに再検証
 export const revalidate = 1800
 
 export const metadata: Metadata = buildPageMetadata({
   path: '/news',
-  title: 'News | Grace｜春日井のパティスリー',
+  title: pageTitle('News お知らせ'),
   description: 'Grace PÂTISSERIEのお知らせ。新商品・催事・臨時休業などの最新情報。',
 })
 

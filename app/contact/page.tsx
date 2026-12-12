@@ -3,13 +3,13 @@ import type { Metadata } from 'next'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
 import { ContactForm } from '@/components/forms/ContactForm'
-import { buildPageMetadata } from '@/lib/seo'
+import { buildPageMetadata, pageTitle } from '@/lib/seo'
 
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = buildPageMetadata({
   path: '/contact',
-  title: 'Contact - お問い合わせ | Grace',
+  title: pageTitle('お問い合わせ'),
   description: 'Grace PÂTISSERIEへのお問い合わせ。取材・法人ギフト・卸・採用など各種お問い合わせはこちらから。',
 })
 
