@@ -35,7 +35,9 @@ function newsLeadText(blocks: Array<{ type?: string } & Record<string, any>>): s
     const rich: Array<{ plain_text: string }> = block.paragraph?.rich_text ?? []
     const text = rich.map(t => t.plain_text).join('').replace(/\s+/g, ' ').trim()
     if (!text) continue
-    return text.length > 110 ? `${text.slice(0, 109)}…` : text
+    // 絵文字などの途中で切れないよう、文字単位に分けてから切る
+    const chars = Array.from(text)
+    return chars.length > 110 ? `${chars.slice(0, 109).join('')}…` : text
   }
   return ''
 }

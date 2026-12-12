@@ -23,7 +23,7 @@ const localBusinessJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Bakery',
   name: 'Grace PÂTISSERIE グレイス',
-  url: SITE_URL,
+  url: `${SITE_URL}/shop`,
   image: `${SITE_URL}${OG_IMAGES.home}`,
   address: {
     '@type': 'PostalAddress',
