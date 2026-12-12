@@ -404,9 +404,11 @@ export default function HomePage() {
             </a>
 
             {/* 店の種類（2026-10-14 追加） */}
-            <p className="hero-descriptor rise" data-d="4">
+            {/* ページの h1。店名は読み上げ・検索用に視覚的に隠して添える（見た目は従来の段落と同じ） */}
+            <h1 className="hero-descriptor rise" data-d="4">
+              <span className="sr-only">Grace PÂTISSERIE グレイス｜</span>
               春日井・朝宮町のテイクアウト専門パティスリー
-            </p>
+            </h1>
           </div>
 
           {/* スクロールキュー */}

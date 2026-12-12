@@ -8,7 +8,7 @@ import { Footer } from '@/components/layout/Footer'
 import { Tag } from '@/components/ui/Tag'
 import { getNewsBySlug, getNewsBlocks } from '@/lib/notion/news'
 import { formatDateJa } from '@/lib/utils/date'
-import { buildPageMetadata } from '@/lib/seo'
+import { buildPageMetadata, pageTitle } from '@/lib/seo'
 import type { BlockObjectResponse, PartialBlockObjectResponse } from '@notionhq/client/build/src/api-endpoints'
 import type { NewsCategory } from '@/lib/notion/types'
 
@@ -27,15 +27,31 @@ const CATEGORY_VARIANTS: Record<NewsCategory, 'wasabi' | 'gold' | 'stone'> = {
   '臨時休業':   'stone',
 }
 
+// ─── 本文の最初の段落から description 用の文を作る ───
+// 最初の空でない paragraph の文字を連結し、110字までに収める
+function newsLeadText(blocks: Array<{ type?: string } & Record<string, any>>): string {
+  for (const block of blocks) {
+    if (block.type !== 'paragraph') continue
+    const rich: Array<{ plain_text: string }> = block.paragraph?.rich_text ?? []
+    const text = rich.map(t => t.plain_text).join('').replace(/\s+/g, ' ').trim()
+    if (!text) continue
+    return text.length > 110 ? `${text.slice(0, 109)}…` : text
+  }
+  return ''
+}
+
 // ─── メタデータ ───
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const post = await getNewsBySlug(params.slug).catch(() => null)
-  if (!post) return { title: 'お知らせが見つかりません | Grace' }
+  if (!post) return { title: pageTitle('お知らせが見つかりません') }
   // canonical / og:url は記事ごとに自ページのURLを指す
+  // description は記事本文の最初の段落から作る（本文が取れないときは定型文）
+  const blocks = await getNewsBlocks(post.id).catch(() => [])
+  const lead = newsLeadText(blocks)
   return buildPageMetadata({
     path: `/news/${params.slug}`,
-    title: `${post.title} | News | Grace`,
-    description: `Grace PÂTISSERIEのお知らせ: ${post.title}`,
+    title: pageTitle(post.title),
+    description: lead || `Grace PÂTISSERIEのお知らせ: ${post.title}`,
   })
 }
 

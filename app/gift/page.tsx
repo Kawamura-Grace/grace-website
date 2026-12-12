@@ -4,7 +4,7 @@ import Image from 'next/image'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
 import Link from 'next/link'
-import { buildPageMetadata } from '@/lib/seo'
+import { buildPageMetadata, pageTitle, OG_IMAGES } from '@/lib/seo'
 import { ONLINE_SHOP_URL, ONLINE_SHOP_LABEL } from '@/lib/onlineShop'
 
 // ビルド時フォントダウンロードタイムアウト防止
@@ -15,10 +15,11 @@ const SHOW_NOSHI_CARD = false
 
 export const metadata: Metadata = buildPageMetadata({
   path: '/gift',
-  title: 'Gift | Grace PÂTISSERIE',
+  title: pageTitle('ギフト・化粧箱のご案内'),
   description: SHOW_NOSHI_CARD
     ? 'Grace PÂTISSERIEのギフトサービス。化粧箱・熨斗・メッセージカード対応。法人ギフトのご相談も承ります。'
     : 'Grace PÂTISSERIEのギフトサービス。化粧箱・帯紙・袋をご用意しています。法人ギフトのご相談も承ります。',
+  images: [OG_IMAGES.gift],
 })
 
 export default function GiftPage() {
@@ -43,6 +44,7 @@ export default function GiftPage() {
             <p className="font-noto-sans text-[10px] tracking-widest text-grace-gold mb-6">FOR SPECIAL MOMENTS</p>
             <h1 className="font-cormorant italic text-5xl md:text-7xl text-grace-offwhite leading-none mb-8">
               Gift
+              <span className="sr-only"> ギフト・化粧箱</span>
             </h1>
             <div className="w-8 h-px bg-grace-gold mx-auto mb-8" />
             <p className="font-noto-serif text-lg text-grace-stone leading-loose max-w-md mx-auto">

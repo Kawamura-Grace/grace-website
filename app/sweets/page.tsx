@@ -7,7 +7,7 @@ import { Footer } from '@/components/layout/Footer'
 import { Tag } from '@/components/ui/Tag'
 import { getProducts } from '@/lib/notion/products'
 import type { ProductCategory } from '@/lib/notion/types'
-import { buildPageMetadata } from '@/lib/seo'
+import { buildPageMetadata, pageTitle, OG_IMAGES } from '@/lib/seo'
 import { WHOLE_CAKES } from '@/lib/wholecakes'
 import { RESERVATION_ENTRY_URL, RESERVATION_LABEL } from '@/lib/reservation'
 import { SHOW_PRODUCT_DETAIL } from '@/lib/features'
@@ -18,8 +18,9 @@ export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = buildPageMetadata({
   path: '/sweets',
-  title: 'Sweets | Grace PÂTISSERIE',
+  title: pageTitle('スイーツ・ケーキ・焼き菓子'),
   description: 'Grace PÂTISSERIEのスイーツ一覧。プチガトー・チーズケーキ・焼き菓子・ホール・カヌレ。',
+  images: [OG_IMAGES.sweets],
 })
 
 // カテゴリタブの定義
@@ -93,6 +94,7 @@ export default async function SweetsPage({ searchParams }: PageProps) {
             <p className="font-noto-sans text-[10px] tracking-widest text-grace-gold mb-6">OUR PRODUCTS</p>
             <h1 className="font-cormorant italic text-5xl md:text-7xl text-grace-offwhite leading-none mb-8">
               Sweets
+              <span className="sr-only"> スイーツ・ケーキ・焼き菓子</span>
             </h1>
             <div className="w-8 h-px bg-grace-gold mx-auto mb-8" />
             <p className="font-noto-serif text-lg text-grace-stone leading-loose max-w-md mx-auto">
@@ -237,7 +239,7 @@ export default async function SweetsPage({ searchParams }: PageProps) {
                   <div className="relative aspect-[3/4] bg-grace-cream overflow-hidden mb-3">
                     <Image
                       src={cake.image}
-                      alt=""
+                      alt={`${cake.name}の写真`}
                       fill
                       className="object-cover group-hover:scale-105 transition-transform duration-500"
                       sizes="(max-width: 768px) 50vw, 33vw"

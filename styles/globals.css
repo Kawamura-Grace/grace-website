@@ -191,6 +191,9 @@ html[data-phase="night"] .logo-w { display: block }
   text-indent: 0.32em;
 }
 .hero-descriptor {
+  /* h1 にしたため、段落（body）と同じ書体・太さを明示する */
+  font-family: var(--font-shippori), 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+  font-weight: normal;
   margin-top: 14px;
   font-size: clamp(12px, 1.9vw, 14px);
   letter-spacing: 0.16em;

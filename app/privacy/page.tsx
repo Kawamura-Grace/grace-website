@@ -2,13 +2,13 @@
 import type { Metadata } from 'next'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
-import { buildPageMetadata } from '@/lib/seo'
+import { buildPageMetadata, pageTitle } from '@/lib/seo'
 
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = buildPageMetadata({
   path: '/privacy',
-  title: 'プライバシーポリシー | Grace PÂTISSERIE',
+  title: pageTitle('プライバシーポリシー'),
   description: '株式会社Grace Foodsのプライバシーポリシー。',
 })
 

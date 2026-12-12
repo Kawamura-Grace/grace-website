@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 import { PhotoCarousel } from '@/components/christmas/PhotoCarousel'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
-import { buildPageMetadata } from '@/lib/seo'
+import { buildPageMetadata, OG_IMAGES, TITLE_SUFFIX } from '@/lib/seo'
 import { isChristmasReservationOpen, XMAS_RESERVE_URL, XMAS_DETAILS, XMAS_LIMIT_NOTE } from '@/lib/christmas'
 import { RESERVATION_LEGAL_URL } from '@/lib/reservation'
 
@@ -11,8 +11,9 @@ export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = buildPageMetadata({
   path: '/christmas',
-  title: 'クリスマスケーキ | Grace PÂTISSERIE',
+  title: `クリスマスケーキ予約｜春日井 ${TITLE_SUFFIX}`,
   description: 'Grace PÂTISSERIEのクリスマスケーキ。苺のクリスマスケーキ、ブッシュドノエル、苺とピスタチオのクリスマスミルフィーユ。お受け取りは12月22日〜25日、店頭のみ。',
+  images: [OG_IMAGES.christmas],
 })
 
 function ReserveButton({ onDark = false }: { onDark?: boolean }) {

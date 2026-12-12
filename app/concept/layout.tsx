@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { buildPageMetadata } from '@/lib/seo'
+import { buildPageMetadata, pageTitle } from '@/lib/seo'
 
 // concept/page.tsx は 'use client'（IntersectionObserver を使うため）であり、
 // クライアントコンポーネントは metadata を export できない。
@@ -9,7 +9,7 @@ import { buildPageMetadata } from '@/lib/seo'
 // （cinematic-b でクライアントコンポーネント化した際に metadata が失われていたため）。
 export const metadata: Metadata = buildPageMetadata({
   path: '/concept',
-  title: 'Concept | Grace PÂTISSERIE',
+  title: pageTitle('コンセプト'),
   description: '美しい暮らしには、お菓子がある。Grace PÂTISSERIEのコンセプトをご紹介します。',
 })
 

@@ -4,7 +4,7 @@ import Image from 'next/image'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
 import Link from 'next/link'
-import { buildPageMetadata } from '@/lib/seo'
+import { buildPageMetadata, pageTitle, SITE_URL, OG_IMAGES } from '@/lib/seo'
 import { SHOW_HALLCAKE_RESERVE, RESERVATION_ENTRY_URL, RESERVATION_LABEL, RESERVATION_NOTE } from '@/lib/reservation'
 import { ONLINE_SHOP_LABEL, ONLINE_SHOP_URL } from '@/lib/onlineShop'
 
@@ -13,13 +13,61 @@ import { ONLINE_SHOP_LABEL, ONLINE_SHOP_URL } from '@/lib/onlineShop'
 
 export const metadata: Metadata = buildPageMetadata({
   path: '/shop',
-  title: '店舗のご案内 | Grace',
+  title: pageTitle('店舗案内・営業時間・アクセス'),
   description: '愛知県春日井市朝宮町1-2-6。9:30-19:30。テイクアウト専門のグレイスパティスリーの店舗情報です。',
 })
+
+// LocalBusiness（Bakery）の構造化データ。店名・住所・座標はGoogleビジネスプロフィールと地図埋め込みに合わせる。
+// 電話番号は載せない（方針）。年末年始など特別な営業時間は、お知らせで別に案内するためここには入れない。
+const localBusinessJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Bakery',
+  name: 'Grace PÂTISSERIE グレイス',
+  url: SITE_URL,
+  image: `${SITE_URL}${OG_IMAGES.home}`,
+  address: {
+    '@type': 'PostalAddress',
+    postalCode: '486-0846',
+    addressCountry: 'JP',
+    addressRegion: '愛知県',
+    addressLocality: '春日井市',
+    streetAddress: '朝宮町1丁目2-6',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: 35.2505894,
+    longitude: 136.9587987,
+  },
+  // 通常営業は毎日 9:30〜19:30（元日のみ休業）
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: [
+        'Monday',
+        'Tuesday',
+        'Wednesday',
+        'Thursday',
+        'Friday',
+        'Saturday',
+        'Sunday',
+      ],
+      opens: '09:30',
+      closes: '19:30',
+    },
+  ],
+  sameAs: ['https://www.instagram.com/patisserie_grace_/'],
+}
 
 export default function ShopPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        // "<" をエスケープして、文字列中の "</script>" でタグが閉じられるのを防ぐ
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(localBusinessJsonLd).replace(/</g, '\\u003c'),
+        }}
+      />
       <Header />
       <main>
 

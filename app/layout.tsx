@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { Analytics } from '@vercel/analytics/react'
 import Script from 'next/script'
-import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE } from '@/lib/seo'
+import { SITE_URL, SITE_NAME, OG_IMAGES, HOME_TITLE } from '@/lib/seo'
 // 書体の読み込みと --font-xxx の定義（詳細は styles/fonts.css）
 import '@fontsource/cormorant-garamond/300.css'
 import '@fontsource/cormorant-garamond/400.css'
@@ -20,23 +20,23 @@ import '../styles/fonts.css'
 import '../styles/globals.css'
 
 export const metadata: Metadata = {
-  title: 'Grace｜春日井のパティスリー',
+  title: HOME_TITLE,
   description: '美しい暮らしには、お菓子がある。愛知・春日井のパティスリー、営業中。',
   metadataBase: new URL(SITE_URL),
   openGraph: {
-    title: 'Grace｜春日井のパティスリー',
+    title: HOME_TITLE,
     description: '美しい暮らしには、お菓子がある。愛知・春日井のパティスリー、営業中。',
     type: 'website',
     // 相対パスで指定し metadataBase で解決させる。ここはトップページ自身のURL。
     url: '/',
     siteName: SITE_NAME,
-    images: [{ url: DEFAULT_OG_IMAGE }],
+    images: [{ url: OG_IMAGES.home }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Grace｜春日井のパティスリー',
+    title: HOME_TITLE,
     description: '美しい暮らしには、お菓子がある。愛知・春日井のパティスリー、営業中。',
-    images: [DEFAULT_OG_IMAGE],
+    images: [OG_IMAGES.home],
   },
   icons: {
     icon: [{ url: '/favicon-32.png', sizes: '32x32', type: 'image/png' }],
