@@ -2,14 +2,14 @@
 import type { Metadata } from 'next'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
-import { buildPageMetadata } from '@/lib/seo'
+import { buildPageMetadata, pageTitle } from '@/lib/seo'
 import { RESERVATION_LEGAL_URL, RESERVATION_LEGAL_LABEL } from '@/lib/reservation'
 
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = buildPageMetadata({
   path: '/terms',
-  title: '特定商取引法表記 | Grace PÂTISSERIE',
+  title: pageTitle('特定商取引法表記'),
   description: '株式会社Grace Foods 特定商取引法に基づく表記。',
 })
 

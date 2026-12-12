@@ -8,7 +8,7 @@ import { Footer } from '@/components/layout/Footer'
 import { Tag } from '@/components/ui/Tag'
 import { Button } from '@/components/ui/Button'
 import { getProducts, getProductBySlug } from '@/lib/notion/products'
-import { buildPageMetadata } from '@/lib/seo'
+import { buildPageMetadata, pageTitle } from '@/lib/seo'
 import { getInventoryStatusByNames } from '@/lib/square/inventory'
 import { SHOW_PRODUCT_DETAIL } from '@/lib/features'
 
@@ -28,13 +28,13 @@ export async function generateStaticParams() {
 
 // ─── メタデータ動的生成 ───
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  if (!SHOW_PRODUCT_DETAIL) return { title: '商品が見つかりません | Grace', robots: { index: false } }
+  if (!SHOW_PRODUCT_DETAIL) return { title: pageTitle('商品が見つかりません'), robots: { index: false } }
   const product = await getProductBySlug(params.slug).catch(() => null)
-  if (!product) return { title: '商品が見つかりません | Grace' }
+  if (!product) return { title: pageTitle('商品が見つかりません') }
   // canonical / og:url は商品ごとに自ページのURLを指す
   return buildPageMetadata({
     path: `/sweets/${params.slug}`,
-    title: `${product.name} | Grace PÂTISSERIE`,
+    title: pageTitle(product.name),
     description: product.scentDescription || `Grace PÂTISSERIEの${product.name}`,
     images: product.mainImage ? [product.mainImage] : undefined,
   })
