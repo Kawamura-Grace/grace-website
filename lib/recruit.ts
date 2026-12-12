@@ -25,8 +25,9 @@ export const JOB_LOCATION = {
 } as const
 
 // 共通の掲載日・有効期限
+// 求人を出し続ける間は毎年末に延長する（Googleの求人検索の掲載期限）
 const DATE_POSTED = '2026-07-01'
-const VALID_THROUGH = '2026-12-31'
+const VALID_THROUGH = '2027-12-31'
 
 // 給与の型（時給 or 月給）
 export interface BaseSalary {
