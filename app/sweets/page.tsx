@@ -239,7 +239,7 @@ export default async function SweetsPage({ searchParams }: PageProps) {
                   <div className="relative aspect-[3/4] bg-grace-cream overflow-hidden mb-3">
                     <Image
                       src={cake.image}
-                      alt={`${cake.name}の写真`}
+                      alt={cake.name}
                       fill
                       className="object-cover group-hover:scale-105 transition-transform duration-500"
                       sizes="(max-width: 768px) 50vw, 33vw"
