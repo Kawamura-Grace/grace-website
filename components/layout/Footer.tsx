@@ -4,6 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { SHOW_HALLCAKE_RESERVE, RESERVATION_ENTRY_URL } from '@/lib/reservation'
 import { ONLINE_SHOP_URL } from '@/lib/onlineShop'
+import { useBusinessHours } from '@/components/BusinessHoursProvider'
 
 // フッターナビゲーション
 // 表示フラグ：オンラインショップの開店まで、準備中の案内にしか行かないリンクは出さない（2026-10-13）。
@@ -31,6 +32,7 @@ const FNAV = FNAV_ALL.filter(({ label }) => SHOW_ONLINE_SHOP_LINK || label !== '
  * - 参照HTML .footer に準拠
  */
 export function Footer() {
+  const { openLabel, closeLabel } = useBusinessHours()
   return (
     <footer
       id="contact"
@@ -102,7 +104,7 @@ export function Footer() {
           >
             Grace PÂTISSERIE グレイス<br />
             愛知県春日井市朝宮町1-2-6<br />
-            9:30 - 19:30 ／ 元日を除き毎日営業（臨時休業はお知らせでご案内）
+            {openLabel} - {closeLabel} ／ 元日を除き毎日営業（臨時休業はお知らせでご案内）
           </address>
 
           {/* Instagram */}

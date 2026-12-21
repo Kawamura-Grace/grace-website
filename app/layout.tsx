@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import { Analytics } from '@vercel/analytics/react'
 import Script from 'next/script'
 import { SITE_URL, SITE_NAME, OG_IMAGES, HOME_TITLE } from '@/lib/seo'
+import { getRegularHours } from '@/lib/businessHours'
+import { BusinessHoursProvider } from '@/components/BusinessHoursProvider'
 // 書体の読み込みと --font-xxx の定義（詳細は styles/fonts.css）
 import '@fontsource/cormorant-garamond/300.css'
 import '@fontsource/cormorant-garamond/400.css'
@@ -55,6 +57,9 @@ export const metadata: Metadata = {
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID
 
+// 営業時間は日付で切り替わるため、静的なページも1時間ごとに作り直す（lib/businessHours.ts）
+export const revalidate = 3600
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ja" data-phase="day">
@@ -75,7 +80,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </Script>
           </>
         )}
-        {children}
+        <BusinessHoursProvider initial={getRegularHours()}>{children}</BusinessHoursProvider>
         <Analytics />
       </body>
     </html>
