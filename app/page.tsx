@@ -9,6 +9,8 @@ import { SHOW_HALLCAKE_RESERVE, RESERVATION_ENTRY_URL, RESERVATION_LABEL } from 
 import { ONLINE_SHOP_URL, ONLINE_SHOP_LABEL } from '@/lib/onlineShop'
 import { ChristmasBanner } from '@/components/home/ChristmasBanner'
 import { getSpecialStatus, type SpecialStatus } from '@/lib/specialHours'
+import { isRegularOpen, type RegularHours } from '@/lib/businessHours'
+import { useBusinessHours } from '@/components/BusinessHoursProvider'
 import { YEAR_END_NEWS, YEAR_END_NOTICE_LAST_DAY } from '@/lib/yearEndNews'
 import { usePhase, type Phase } from '@/lib/hooks/usePhase'
 
@@ -21,12 +23,14 @@ export const dynamic = 'force-dynamic'
 const STORE_OPEN = true
 
 // ============ フェーズ別メッセージ ============
-const PHASES = {
-  morning: { t: 'MORNING', msg: '本日も9:30から営業しています。' },
-  day:     { t: 'MIDDAY',  msg: '本日の営業は19:30までです。' },
-  dusk:    { t: 'EVENING', msg: '日が傾いてきました。本日の営業は19:30までです。' },
-  night:   { t: 'CLOSED',  msg: '本日は閉店いたしました。また明日、9:30にお会いしましょう。' },
-} as const
+function buildPhases({ openLabel, closeLabel }: RegularHours) {
+  return {
+    morning: { t: 'MORNING', msg: `本日も${openLabel}から営業しています。` },
+    day:     { t: 'MIDDAY',  msg: `本日の営業は${closeLabel}までです。` },
+    dusk:    { t: 'EVENING', msg: `日が傾いてきました。本日の営業は${closeLabel}までです。` },
+    night:   { t: 'CLOSED',  msg: `本日は閉店いたしました。また明日、${openLabel}にお会いしましょう。` },
+  } as const
+}
 
 // ============ ショーケースデータ ============
 const ITEMS = ['チーズケーキ', 'ショートケーキ', '季節のタルト', 'シュークリーム', 'マドレーヌ']
@@ -70,13 +74,6 @@ const OPENING_DAY = '2026-10-15'
 function jstDateString(): string {
   // en-CA は YYYY-MM-DD 形式。端末のタイムゾーンに関わらず日本時間の日付にする
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tokyo' }).format(new Date())
-}
-
-// ============ 現在時刻から営業判定 ============
-function calcIsOpen(): boolean {
-  if (typeof window === 'undefined') return false
-  const t = new Date().getHours() * 60 + new Date().getMinutes()
-  return t >= 570 && t < 1170
 }
 
 // ============ IntersectionObserver で .rise に .in を付与 ============
@@ -300,6 +297,8 @@ function ShopDtDd({ dt, dd }: { dt: string; dd: string }) {
 // ============ メインページ ============
 export default function HomePage() {
   const { phase } = usePhase()
+  const hours = useBusinessHours()
+  const phases = buildPhases(hours)
   const xmasOpen = useXmasReservationOpen()
   // 開業当日（2026-10-15・日本時間）だけ朝の案内を差し替える。SSRとの不一致を避けるためクライアントで判定
   const [isOpeningDay, setIsOpeningDay] = useState(false)
@@ -324,16 +323,16 @@ export default function HomePage() {
   const phaseData =
     special ??
     (isOpeningDay && phase === 'morning'
-      ? { ...PHASES.morning, msg: '本日オープン。9:30から営業します。' }
-      : PHASES[phase])
+      ? { ...phases.morning, msg: `本日オープン。${hours.openLabel}から営業します。` }
+      : phases[phase])
   const [isOpen, setIsOpen] = useState(false)
   const [journalPosts, setJournalPosts] = useState<JournalItem[]>([])
   const [inventory, setInventory] = useState<Record<string, 'in_stock' | 'sold_out'>>({})
 
   // 営業判定はクライアントサイドのみ
   useEffect(() => {
-    setIsOpen(calcIsOpen())
-    const timer = setInterval(() => setIsOpen(calcIsOpen()), 60_000)
+    setIsOpen(isRegularOpen())
+    const timer = setInterval(() => setIsOpen(isRegularOpen()), 60_000)
     return () => clearInterval(timer)
   }, [])
   // 特別営業日はその日の営業時間で判定する
@@ -1065,7 +1064,7 @@ export default function HomePage() {
                 ['店名', 'Grace PÂTISSERIE グレイス'],
                 ['開業日', '2026年10月15日開業'],
                 ['住所', '愛知県春日井市朝宮町1-2-6'],
-                ['営業時間', '9:30 - 19:30'],
+                ['営業時間', `${hours.openLabel} - ${hours.closeLabel}`],
                 ['営業日', '元日を除き毎日営業（臨時休業はお知らせでご案内）'],
                 ['駐車場', '台数に限りがあります'],
                 ['形態', 'テイクアウト専門'],

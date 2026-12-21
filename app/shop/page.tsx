@@ -7,19 +7,27 @@ import Link from 'next/link'
 import { buildPageMetadata, pageTitle, SITE_URL, OG_IMAGES } from '@/lib/seo'
 import { SHOW_HALLCAKE_RESERVE, RESERVATION_ENTRY_URL, RESERVATION_LABEL, RESERVATION_NOTE } from '@/lib/reservation'
 import { ONLINE_SHOP_LABEL, ONLINE_SHOP_URL } from '@/lib/onlineShop'
+import { getRegularHours } from '@/lib/businessHours'
 
 // サーバーコンポーネント — イベントハンドラなし・Notion呼び出しなし
 // Vercelランタイムエラー(Digest: 257512637)の根本原因だったonMouseEnter/onMouseLeaveを除去
 
-export const metadata: Metadata = buildPageMetadata({
-  path: '/shop',
-  title: pageTitle('店舗案内・営業時間・アクセス'),
-  description: '愛知県春日井市朝宮町1-2-6。9:30-19:30。テイクアウト専門のグレイスパティスリーの店舗情報です。',
-})
+// 営業時間が日付で切り替わるため、アクセスのたびに作る（ビルド時の日付で固定しない）
+export const dynamic = 'force-dynamic'
+
+export function generateMetadata(): Metadata {
+  const { openLabel, closeLabel } = getRegularHours()
+  return buildPageMetadata({
+    path: '/shop',
+    title: pageTitle('店舗案内・営業時間・アクセス'),
+    description: `愛知県春日井市朝宮町1-2-6。${openLabel}-${closeLabel}。テイクアウト専門のグレイスパティスリーの店舗情報です。`,
+  })
+}
 
 // LocalBusiness（Bakery）の構造化データ。店名・住所・座標はGoogleビジネスプロフィールと地図埋め込みに合わせる。
 // 電話番号は載せない（方針）。年末年始など特別な営業時間は、お知らせで別に案内するためここには入れない。
-const localBusinessJsonLd = {
+// opens・closes は「09:30」の形にそろえる
+const buildLocalBusinessJsonLd = (opens: string, closes: string) => ({
   '@context': 'https://schema.org',
   '@type': 'Bakery',
   name: 'Grace PÂTISSERIE グレイス',
@@ -38,7 +46,7 @@ const localBusinessJsonLd = {
     latitude: 35.2505894,
     longitude: 136.9587987,
   },
-  // 通常営業は毎日 9:30〜19:30（元日のみ休業）
+  // 通常営業は毎日（元日のみ休業）。時刻は lib/businessHours.ts
   openingHoursSpecification: [
     {
       '@type': 'OpeningHoursSpecification',
@@ -51,14 +59,19 @@ const localBusinessJsonLd = {
         'Saturday',
         'Sunday',
       ],
-      opens: '09:30',
-      closes: '19:30',
+      opens,
+      closes,
     },
   ],
   sameAs: ['https://www.instagram.com/patisserie_grace_/'],
-}
+})
 
 export default function ShopPage() {
+  const { openLabel, closeLabel } = getRegularHours()
+  const localBusinessJsonLd = buildLocalBusinessJsonLd(
+    openLabel.padStart(5, '0'),
+    closeLabel.padStart(5, '0'),
+  )
   return (
     <>
       <script
@@ -189,7 +202,7 @@ export default function ShopPage() {
             >
               {([
                 ['住所', '愛知県春日井市朝宮町1-2-6'],
-                ['営業時間', '9:30 - 19:30'],
+                ['営業時間', `${openLabel} - ${closeLabel}`],
                 ['営業日', '元日を除き毎日営業（臨時休業はお知らせでご案内）'],
                 ['ご利用', 'テイクアウト専門（イートインはございません）'],
                 ['お支払い方法', '現金、クレジットカード、電子マネー（交通系IC・iD・QUICPay）、QRコード決済'],
