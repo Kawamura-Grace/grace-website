@@ -13,6 +13,7 @@ import {
   formatSalary,
 } from '@/lib/recruit'
 import { buildPageMetadata } from '@/lib/seo'
+import { PartTimeSection } from '@/components/recruit/PartTimeSection'
 
 // canonical / og:url は従来 非www（https://grace-patisserie.jp/recruit）を指していたが、
 // 非wwwは www へ307リダイレクトされるため誤り。共通ヘルパー経由で www に統一する。
@@ -21,7 +22,7 @@ const recruitMetadata = buildPageMetadata({
   path: '/recruit',
   title: '採用情報｜春日井 Grace PÂTISSERIE グレイス',
   description:
-    '愛知・春日井のパティスリー「Grace」（2026年10月15日オープン）の採用情報。店舗マネージャー候補・製造販売スタッフ（契約社員／パート）を募集しています。',
+    '愛知・春日井のパティスリー「Grace」（2026年10月15日オープン）の採用情報。店舗マネージャー候補・製造販売スタッフ（契約社員）と、アルバイト・パートを募集しています。',
 })
 
 export const metadata: Metadata = {
@@ -248,6 +249,11 @@ export default function RecruitPage() {
             ))}
           </div>
 
+          {/* ===== アルバイト・パート（3枠） ===== */}
+          <div style={{ marginTop: 'clamp(72px,10vw,120px)' }}>
+            <PartTimeSection />
+          </div>
+
           {/* 応募補足 */}
           <p
             style={{
@@ -259,7 +265,7 @@ export default function RecruitPage() {
               color: 'color-mix(in srgb, var(--ink) 60%, var(--bg))',
             }}
           >
-            ご応募は各求人の「APPLY」より応募ページ（Airwork）へお進みください。
+            ご応募は各求人の応募ボタンより応募ページ（Airワーク）へお進みください。
             <br />
             採用に関するお問い合わせは
             <a
