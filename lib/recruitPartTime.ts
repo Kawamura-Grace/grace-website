@@ -1,92 +1,61 @@
-// アルバイト・パート募集（3枠）のデータ
+// アルバイト・パート募集（1募集・入れる時間帯は3つ）のデータ
 // 正本: Grace/09_採用・組織/_作業ログ/2026-12-23_飲食店ドットコム_掲載原稿_下書き.md
 // 営業時間の根拠: Grace/CLAUDE.md「店舗稼働時間」（製造開始8:00・開店9:30、年末年始の特例）
+// 2026-12-23 河村さん決定: 3枠に分けず1募集にまとめる。時給は1,200〜1,350円の1本。
+//   「1日8時間・週5日近くまで相談できます。朝と夕方、平日と土日の組み合わせも可」を載せる。
 // 画面（components/recruit/PartTimeSection.tsx）と JobPosting(JSON-LD) の両方がこのデータを使う。
 // 条件を変えるときはここだけを直し、Airワークの求人ページと文面を揃えること。
 
-// 土日祝・平日の朝は同じ求人ページ、平日の夕方は別の求人ページ
-const APPLY_URL_WEEKEND_AND_MORNING = 'https://arwrk.net/recruit/grace-patisserie/11635423/'
-const APPLY_URL_EVENING = 'https://arwrk.net/recruit/grace-patisserie/14842237/'
+// 応募ボタンは1つ。夕方だけ希望の方は別の求人ページから応募できる
+export const PART_TIME_APPLY_URL = 'https://arwrk.net/recruit/grace-patisserie/11635423/'
+export const PART_TIME_EVENING_ONLY_URL = 'https://arwrk.net/recruit/grace-patisserie/14842237/'
+// JSON-LD の identifier（Airワークの求人ID。応募ボタンの求人ページと同じ）
+export const PART_TIME_IDENTIFIER = '11635423'
 
-export interface PartTimeSlot {
-  id: 'weekend' | 'weekday-morning' | 'weekday-evening'
-  // 枠の短い呼び名（1日の流れの見出しに使う）
-  shortName: string
-  title: string
-  // 時給（円）
-  hourlyMin: number
-  hourlyMax: number
-  // 勤務時間（画面表示。JSON-LD の description にも同じ文を使う）
-  hours: string
-  // 1日の流れ（1〜3行）
-  flow: string[]
-  // 枠ごとの補足行（[項目, 内容]）
-  extraRows: [string, string][]
-  // Airワークの求人ID（JSON-LD の identifier）
-  identifier: string
-  applyUrl: string
-}
+export const PART_TIME_TITLE = 'ケーキ・焼き菓子の製造・販売スタッフ（アルバイト・パート）'
+export const PART_TIME_HOURLY_MIN = 1200
+export const PART_TIME_HOURLY_MAX = 1350
 
-export const PART_TIME_SLOTS: PartTimeSlot[] = [
-  {
-    id: 'weekend',
-    shortName: '土日祝',
-    title: '土日祝のケーキ・焼き菓子の製造・販売スタッフ',
-    hourlyMin: 1250,
-    hourlyMax: 1350,
-    hours:
-      '土日祝の8:00〜19:30の間で、1日4〜8時間（時間は相談）。週1〜2日、土日のどちらか一方でも可。隔週の勤務や、日曜の8:00〜13:00だけでも可。シフトは毎月、希望を聞いて決めます',
-    flow: [
-      '8:00〜9:30は、開店前の仕込みの手伝いとケーキの陳列。',
-      '9:30の開店からは、接客とレジが中心です。',
-    ],
-    extraRows: [],
-    identifier: '11635423',
-    applyUrl: APPLY_URL_WEEKEND_AND_MORNING,
-  },
-  {
-    id: 'weekday-morning',
-    shortName: '平日の朝',
-    title: '平日の朝のケーキ・焼き菓子の製造・販売スタッフ',
-    hourlyMin: 1200,
-    hourlyMax: 1350,
-    hours: '平日の8:00〜13:00（1日5時間）。週3日程度で、曜日は相談。シフトは毎月、希望を聞いて決めます',
-    flow: [
-      '8:00〜9:30は、開店前の仕込みの手伝いとケーキの陳列。',
-      '9:30の開店からは、接客とレジが中心です。13:00まで。',
-    ],
-    extraRows: [],
-    identifier: '11635423',
-    applyUrl: APPLY_URL_WEEKEND_AND_MORNING,
-  },
-  {
-    id: 'weekday-evening',
-    shortName: '平日の夕方',
-    title: '平日の夕方のケーキ・焼き菓子の販売・接客スタッフ',
-    hourlyMin: 1200,
-    hourlyMax: 1350,
-    hours: '平日の15:00〜19:30の間で、1日4〜4.5時間。週2〜3日。シフトは毎月、希望を聞いて決めます',
-    flow: ['15:00〜19:30の間で、販売・接客とレジ、閉店作業をします。'],
-    extraRows: [['仕事内容の違い', '夕方は販売・接客とレジ、閉店作業が中心（製造の補助は朝の職種が中心）']],
-    identifier: '14842237',
-    applyUrl: APPLY_URL_EVENING,
-  },
-]
-
-// 全枠共通の給与の補足
-export const PART_TIME_SALARY_NOTE =
-  '繁忙期（クリスマス・年末年始・お盆・GWなど）は+50円。毎月末日締め、翌月25日払い'
-
-// 先頭の強み3行（事実のみ）
+// 先頭の強み（事実のみ）
 export const PART_TIME_STRENGTHS = [
-  '1日4時間から',
-  '平日の朝は週3日程度で、曜日は相談',
+  '1日4時間から、1日8時間・週5日近くまで相談できます',
+  '朝と夕方、平日と土日の組み合わせも可',
   '未経験から教えます',
 ]
 
 export const PART_TIME_SHOP_INTRO = [
   '春日井市朝宮町のパティスリー「Grace」です。2026年10月に開店しました。',
   'ケーキと焼き菓子を、店で作って売っています。ご家族へのケーキや手みやげを選びに来るお客様をお迎えするお店です。',
+]
+
+// 入れる時間帯の目安（[時間帯, 時間, 日数・時間の目安]）
+export const PART_TIME_WINDOWS: [string, string, string][] = [
+  [
+    '土日祝',
+    '8:00〜19:30の間',
+    '1日4〜8時間（時間は相談）。週1〜2日、土日のどちらか一方でも可。隔週の勤務や、日曜の8:00〜13:00だけでも可',
+  ],
+  ['平日の朝', '8:00〜13:00', '1日5時間。週3日程度で、曜日は相談'],
+  ['平日の夕方', '15:00〜19:30の間', '1日4〜4.5時間。週2〜3日'],
+]
+
+// 勤務時間の補足（表の下に1回）
+export const PART_TIME_WINDOW_NOTES = [
+  '平日だけ、土日祝だけでも可です。',
+  'シフトは毎月、希望を聞いて決めます。',
+]
+
+// 夕方だけ希望の方への案内
+export const PART_TIME_EVENING_ONLY_TEXT = '平日の夕方だけを希望する方は、'
+
+// 給与の補足
+export const PART_TIME_SALARY_NOTE =
+  '繁忙期（クリスマス・年末年始・お盆・GWなど）は+50円。毎月末日締め、翌月25日払い'
+
+// 1日の流れ（時間帯ごとに1〜2行）
+export const PART_TIME_FLOW: [string, string[]][] = [
+  ['土日祝・平日の朝', ['8:00〜9:30は、開店前の仕込みの手伝いとケーキの陳列。', '9:30の開店からは、接客とレジが中心です。']],
+  ['平日の夕方', ['15:00〜19:30の間で、販売・接客とレジ、閉店作業が中心です（製造の補助は朝が中心）。']],
 ]
 
 export const PART_TIME_WORK = [
@@ -102,9 +71,12 @@ export const PART_TIME_WORK_NOTES = [
   '正社員への転換制度があります。',
 ]
 
+// 応募資格（正本の文のまま。年齢制限の言い換えと見られないかは未確認）
+const PART_TIME_QUALIFICATION = '高校卒業以上（高卒認定を含む）で、お菓子・パティスリーに興味がある方。経験は問いません。'
+
 export const PART_TIME_BASICS: [string, string][] = [
   ['雇用形態', 'アルバイト・パート'],
-  ['応募資格', '高校卒業以上（高卒認定を含む）で、お菓子・パティスリーに興味がある方。経験は問いません。'],
+  ['応募資格', PART_TIME_QUALIFICATION],
   ['休日・休暇', '休日はシフト表で決めた出勤日以外の日です。'],
   ['応募後の流れ', '応募 → 勤務できる曜日と時間の確認 → 面接（1回・対面・個別） → 内定'],
   ['勤務地', '〒486-0846　愛知県春日井市朝宮町1-2-6（JR中央線 春日井駅から車で約9分）'],
@@ -167,21 +139,20 @@ export const PART_TIME_FAQ: { q: string; a: string }[] = [
 ]
 
 // 給与の表示文（画面用）
-export function formatHourly(slot: PartTimeSlot): string {
-  const min = slot.hourlyMin.toLocaleString('ja-JP')
-  const max = slot.hourlyMax.toLocaleString('ja-JP')
+export function formatHourly(): string {
+  const min = PART_TIME_HOURLY_MIN.toLocaleString('ja-JP')
+  const max = PART_TIME_HOURLY_MAX.toLocaleString('ja-JP')
   return `時給 ${min}円〜${max}円（経験・能力により判断します）`
 }
 
 // JobPosting の description（HTML）。画面の勤務時間・給与の補足と同じ文を使う
-export function buildSlotDescription(slot: PartTimeSlot): string {
-  const extra = slot.extraRows.map(([, v]) => `<p>${v}</p>`).join('')
+export function buildPartTimeDescription(): string {
+  const windows = PART_TIME_WINDOWS.map(([name, time, note]) => `${name} ${time}（${note}）`).join('／')
   return (
-    `<p>春日井市のパティスリー「Grace」の、${slot.title}（アルバイト・パート）です。経験がなくても一から教えます。</p>` +
+    `<p>春日井市のパティスリー「Grace」の、${PART_TIME_TITLE}です。経験がなくても一から教えます。</p>` +
     `<p>仕事内容：${PART_TIME_WORK.join('、')}。</p>` +
-    `<p>応募資格：${PART_TIME_BASICS[1][1]}</p>` +
-    `<p>勤務時間：${slot.hours}</p>` +
-    `<p>給与：${formatHourly(slot)}。${PART_TIME_SALARY_NOTE}</p>` +
-    extra
+    `<p>応募資格：${PART_TIME_QUALIFICATION}</p>` +
+    `<p>勤務時間：${PART_TIME_STRENGTHS[0]}。${PART_TIME_STRENGTHS[1]}。入れる時間帯の目安は、${windows}。${PART_TIME_WINDOW_NOTES.join('')}</p>` +
+    `<p>給与：${formatHourly()}。${PART_TIME_SALARY_NOTE}</p>`
   )
 }

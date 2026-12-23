@@ -249,7 +249,7 @@ export default function RecruitPage() {
             ))}
           </div>
 
-          {/* ===== アルバイト・パート（3枠） ===== */}
+          {/* ===== アルバイト・パート ===== */}
           <div style={{ marginTop: 'clamp(72px,10vw,120px)' }}>
             <PartTimeSection />
           </div>
