@@ -15,8 +15,7 @@ import {
   PART_TIME_STRENGTHS,
   PART_TIME_TERMS,
   PART_TIME_TITLE,
-  PART_TIME_WINDOWS,
-  PART_TIME_WINDOW_NOTES,
+  PART_TIME_HOURS,
   PART_TIME_WORK,
   PART_TIME_WORK_NOTES,
   formatHourly,
@@ -123,31 +122,9 @@ export function PartTimeSection() {
             rows={[
               ['給与', formatHourly()],
               ['給与の補足', PART_TIME_SALARY_NOTE],
+              ['勤務時間', PART_TIME_HOURS.join('。')],
             ]}
           />
-
-          {/* 入れる時間帯の目安 */}
-          <div style={{ borderTop: RULE, padding: '14px 0 0' }}>
-            <p style={{ fontSize: '13px', letterSpacing: '0.08em', color: MUTED, fontWeight: 500 }}>
-              勤務時間：入れる時間帯の目安
-            </p>
-            <dl style={{ margin: '8px 0 0' }}>
-              {PART_TIME_WINDOWS.map(([name, time, note]) => (
-                <div key={name} className="pt-window" style={{ padding: '10px 0' }}>
-                  <dt style={{ ...BODY, fontWeight: 500 }}>{name}</dt>
-                  <dd style={{ margin: 0, ...BODY }}>
-                    {time}
-                    <span style={{ display: 'block', color: MUTED }}>{note}</span>
-                  </dd>
-                </div>
-              ))}
-            </dl>
-            {PART_TIME_WINDOW_NOTES.map((line) => (
-              <p key={line} style={BODY}>
-                {line}
-              </p>
-            ))}
-          </div>
 
           <a
             href={PART_TIME_APPLY_URL}
@@ -175,7 +152,7 @@ export function PartTimeSection() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="夕方の求人ページ（Airワーク）。別のタブで開きます"
-              style={{ color: '#B8956A', borderBottom: '1px solid #B8956A' }}
+              style={{ color: 'inherit', borderBottom: '1px solid #B8956A' }}
             >
               夕方の求人ページ（Airワーク）
             </a>
@@ -255,10 +232,9 @@ export function PartTimeSection() {
       {/* 項目名と内容の並び（幅があるときは横、狭いときは縦）・強み・応募ボタンのホバー */}
       <style>{`
         .pt-row { display: grid; grid-template-columns: 9em 1fr; gap: 16px; }
-        .pt-window { display: grid; grid-template-columns: 6.5em 1fr; gap: 16px; }
         .pt-strengths { grid-template-columns: repeat(3, 1fr); }
         @media (max-width: 560px) {
-          .pt-row, .pt-window { grid-template-columns: 1fr; gap: 2px; }
+          .pt-row { grid-template-columns: 1fr; gap: 2px; }
           .pt-strengths { grid-template-columns: 1fr; }
         }
         .pt-apply { transition: opacity .3s; }
