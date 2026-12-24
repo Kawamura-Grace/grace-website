@@ -61,7 +61,7 @@ export const PART_TIME_WORK_NOTES = [
 ]
 
 // 応募資格（正本の文のまま。年齢制限の言い換えと見られないかは未確認）
-const PART_TIME_QUALIFICATION = '高校卒業以上（高卒認定を含む）で、お菓子・パティスリーに興味がある方。経験は問いません。'
+const PART_TIME_QUALIFICATION = 'お菓子・パティスリーに興味がある方。経験は問いません。学歴は問いません。'
 
 export const PART_TIME_BASICS: [string, string][] = [
   ['雇用形態', 'アルバイト・パート'],
