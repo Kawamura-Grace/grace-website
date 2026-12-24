@@ -60,7 +60,7 @@ export const PART_TIME_WORK_NOTES = [
   '正社員への転換制度があります。',
 ]
 
-// 応募資格（正本の文のまま。年齢制限の言い換えと見られないかは未確認）
+// 応募資格（学歴の条件は書かない（河村さん2026-12-24決定））
 const PART_TIME_QUALIFICATION = 'お菓子・パティスリーに興味がある方。経験は問いません。学歴は問いません。'
 
 export const PART_TIME_BASICS: [string, string][] = [
