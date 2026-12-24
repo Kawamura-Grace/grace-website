@@ -6,7 +6,7 @@ export const XMAS_RESERVE_URL = 'https://grace-hallcake-reserve.square.site/?loc
 export const SHOW_XMAS_BANNER = true
 
 // 予定より早く受付を終了するときは false にする
-export const XMAS_RESERVATIONS_OPEN = true
+export const XMAS_RESERVATIONS_OPEN = false
 
 export function isChristmasReservationOpen(now = new Date()): boolean {
   // 最終受取日の翌日、日本時間の12月26日0時に終了する
