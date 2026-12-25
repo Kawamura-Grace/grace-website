@@ -208,43 +208,6 @@ html[data-phase="night"] .logo-w { display: block }
 @media (max-width: 340px) {
   .hero-descriptor { font-size: 11px; letter-spacing: 0.03em; text-indent: 0.03em; }
 }
-.hero-open {
-  margin-top: 30px;
-  font-family: var(--font-cormorant), Georgia, serif;
-  font-style: italic;
-  font-weight: 300;
-  font-size: clamp(12.5px, 1.8vw, 15px);
-  letter-spacing: 0.34em;
-  color: var(--gold, #B8956A);
-}
-.hero-open .date {
-  display: block;
-  font-style: normal;
-  font-size: clamp(20px, 3.2vw, 26px);
-  letter-spacing: 0.22em;
-  margin-top: 6px;
-  color: var(--ink);
-}
-/* クリスマスケーキ予約の帯（リンク）。2026-11-02 */
-.hero-open-link { display: block; text-decoration: none; }
-.hero-open-link .date { border-bottom: 1px solid var(--gold, #B8956A); padding-bottom: 6px; display: block; width: fit-content; margin-left: auto; margin-right: auto; }
-.hero-open-link .sub {
-  display: block;
-  margin-top: 10px;
-  font-family: inherit;
-  font-style: normal;
-  font-size: clamp(12px, 1.8vw, 14px);
-  letter-spacing: 0.12em;
-  color: color-mix(in srgb, var(--ink) 78%, var(--bg));
-}
-/* 「2026年10月15日（木）オープン」はスマホ幅で1行に収める */
-@media (max-width: 480px) {
-  .hero-open .date {
-    font-size: 16px;
-    letter-spacing: 0.08em;
-    white-space: nowrap;
-  }
-}
 .scroll-cue {
   position: absolute;
   bottom: 32px;

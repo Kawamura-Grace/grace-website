@@ -19,6 +19,9 @@ function parseNews(page: PageObjectResponse): NewsPost {
 // コードに持つお知らせ（Notion の記事と合わせて一覧・詳細に出す）
 const STATIC_NEWS: NewsPost[] = [YEAR_END_NEWS]
 
+// HPに出さないお知らせ（終了した企画）。詳細URLは next.config.mjs でトップへ転送する
+const HIDDEN_NEWS_SLUGS = ['christmas-cake-reservation-open']
+
 export async function getNewsPosts(limit?: number): Promise<NewsPost[]> {
   let posts: NewsPost[] = []
   try {
@@ -35,6 +38,7 @@ export async function getNewsPosts(limit?: number): Promise<NewsPost[]> {
   }
   // 公開日の新しい順
   return [...STATIC_NEWS, ...posts]
+    .filter(p => !HIDDEN_NEWS_SLUGS.includes(p.slug))
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
     .slice(0, limit ?? 100)
 }

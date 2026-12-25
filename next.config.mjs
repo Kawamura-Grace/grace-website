@@ -18,6 +18,13 @@ const nextConfig = {
       },
     ],
   },
+  // 終了したクリスマスの案内ページと記事。配布済みのURLは404にせずトップへ（恒久でないリダイレクト）
+  async redirects() {
+    return [
+      { source: '/christmas/:path*', destination: '/', permanent: false },
+      { source: '/news/christmas-cake-reservation-open', destination: '/', permanent: false },
+    ]
+  },
   // ISR用 / on-demand revalidation
   experimental: {},
 }
