@@ -1,7 +1,15 @@
-// 採用求人データ（正本）
+// 採用求人データ（社員募集の正本。アルバイト・パートの1募集は lib/recruitPartTime.ts）
 // 求人の増減・内容変更はこのファイルを編集する。
 // app/recruit/page.tsx がこのデータを (1) 表示用カード (2) JobPosting JSON-LD の両方に使う。
 // Airwork（外部応募ページ）と数値・文面を揃えること。
+
+import {
+  PART_TIME_HOURLY_MAX,
+  PART_TIME_HOURLY_MIN,
+  PART_TIME_IDENTIFIER,
+  PART_TIME_TITLE,
+  buildPartTimeDescription,
+} from './recruitPartTime'
 
 // 共通の採用組織情報（schema.org Organization）
 export const HIRING_ORGANIZATION = {
@@ -86,24 +94,19 @@ export const JOB_LISTINGS: JobListing[] = [
     identifier: '11633842',
     applyUrl: 'https://arwrk.net/recruit/grace-patisserie/11633842/',
   },
-  {
-    labelEn: 'Production & Sales Staff (Part-time)',
-    employmentLabelJa: 'パート・アルバイト',
-    title: 'パティスリーの製造・販売スタッフ',
-    employmentType: 'PART_TIME',
-    description:
-      '<p>2026年10月15日にオープンしたパティスリー「Grace」で、お菓子の製造と販売を担うパート・アルバイトスタッフを募集します。</p>' +
-      '<p>焼き菓子の仕込みや店頭での接客・ラッピングなど、できることから少しずつお任せします。製販一体のスタイルで、お菓子づくりと接客の両方に携われます。未経験の方も歓迎します。</p>',
-    summary:
-      'お菓子の製造と販売を担うパート・アルバイト。焼き菓子の仕込みや店頭接客など、できることから少しずつ。未経験の方も歓迎します。',
-    baseSalary: { minValue: 1200, maxValue: 1350, unitText: 'HOUR' },
-    identifier: '11635423',
-    applyUrl: 'https://arwrk.net/recruit/grace-patisserie/11635423/',
-  },
 ]
 
+// JobPosting に必要な項目だけの型（社員募集・アルバイト募集で共用）
+interface JobPostingSource {
+  title: string
+  description: string
+  employmentType: string
+  baseSalary: BaseSalary
+  identifier: string
+}
+
 // JobPosting の JSON-LD オブジェクトを1件生成する
-function toJobPosting(job: JobListing) {
+function toJobPosting(job: JobPostingSource) {
   return {
     '@type': 'JobPosting',
     title: job.title,
@@ -134,7 +137,15 @@ function toJobPosting(job: JobListing) {
 
 // 全求人を @graph 配列にまとめた JSON-LD 文字列を返す
 export function buildJobPostingJsonLd(): string {
-  const graph = JOB_LISTINGS.map(toJobPosting)
+  // アルバイト・パートは画面と同じ1募集（時給・勤務時間・補足は画面と同じ文）
+  const partTime: JobPostingSource = {
+    title: PART_TIME_TITLE,
+    description: buildPartTimeDescription(),
+    employmentType: 'PART_TIME',
+    baseSalary: { minValue: PART_TIME_HOURLY_MIN, maxValue: PART_TIME_HOURLY_MAX, unitText: 'HOUR' },
+    identifier: PART_TIME_IDENTIFIER,
+  }
+  const graph = [...JOB_LISTINGS, partTime].map(toJobPosting)
   return JSON.stringify({
     '@context': 'https://schema.org',
     '@graph': graph,
