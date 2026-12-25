@@ -9,17 +9,14 @@ export const SHOW_HALLCAKE_RESERVE: boolean =
   process.env.NEXT_PUBLIC_SHOW_HALLCAKE_RESERVE === 'true'
 
 export const RESERVATION_URL = 'https://grace-hallcake-reserve.square.site'
-// 【クリスマス期間限定・2026-11-11 河村決定・12月末に戻す】
-// 予約サイトは、URLに店舗（ロケーション）の指定が無いと通常店舗が選ばれ、クリスマスケーキのカテゴリが出ない（2026-11-11 実機で再現）。
-// HPから予約サイトへ入るリンクは、ナビ・本文・フッターすべてこの RESERVATION_ENTRY_URL を使い、クリスマス専用店舗を選んだ状態で開く。
-// 戻すとき：RESERVATION_LOCATION_QUERY を '' （空文字）にするだけ。リンクは元の RESERVATION_URL と同じ値に戻る。
-// 注意：特商法ページ（RESERVATION_LEGAL_URL）と、トップのバナー・/christmas の XMAS_RESERVE_URL（lib/christmas.ts）はこの定数を使わない（XMAS_RESERVE_URL は最初から店舗指定付き）。
-export const RESERVATION_LOCATION_QUERY = '/?location=LJGYR5RMH5BHF'
+// HPから予約サイトへ入るリンクは、ナビ・本文・フッターすべてこの RESERVATION_ENTRY_URL を使う。
+// 店舗（ロケーション）を指定して通常店舗を開く（指定が無いと、以前に選んだ店舗が引き継がれることがあるため）。
+// 注意：特商法ページ（RESERVATION_LEGAL_URL）はこの定数を使わない。
+export const RESERVATION_LOCATION_QUERY = '/?location=L0NRSWFK7T8WG'
 export const RESERVATION_ENTRY_URL = `${RESERVATION_URL}${RESERVATION_LOCATION_QUERY}`
 export const RESERVATION_LABEL = 'ホールケーキのご予約'
 // 予約サイト側の「特定商取引法に基づく表記」ページ（2026-11-07 実際に開いて確認。タイトル「特定商取引法に基づく表記 | ホールケーキのご予約」）。
-// HPの /terms はオンラインストア（配送販売）用の表のため、クリスマスケーキ・ホールケーキのご予約はこちらへ案内する（/terms と /christmas が使う）。
-// 経緯：05_法務・登記/_作業ログ/2026-11-07_クリスマス予約_特商法表示の確認.md F1-a・F1-b・F2
+// HPの /terms はオンラインストア（配送販売）用の表のため、ホールケーキのご予約はこちらへ案内する（/terms が使う）。
 export const RESERVATION_LEGAL_URL = `${RESERVATION_URL}/s/transaction-policy`
 export const RESERVATION_LEGAL_LABEL = '特定商取引法に基づく表記'
 // 受付の条件（予約サイトの特定商取引法表記「申込みの有効期限」と同じ内容）

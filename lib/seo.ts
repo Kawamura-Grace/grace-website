@@ -38,7 +38,6 @@ export const DEFAULT_OG_IMAGE = '/logo-horizontal.png'
  */
 export const OG_IMAGES = {
   home: '/og/home.jpg',
-  christmas: '/og/christmas.jpg',
   sweets: '/og/sweets.jpg',
   gift: '/og/gift.jpg',
 } as const
@@ -46,7 +45,7 @@ export const OG_IMAGES = {
 /**
  * タイトル末尾の屋号。Googleビジネスプロフィールの店名「Grace PÂTISSERIE グレイス」にそろえる。
  * 下層ページのタイトルは pageTitle() 経由で「◯◯ | Grace PÂTISSERIE グレイス」の形にする。
- * 例外：/christmas と /recruit は「◯◯｜春日井 Grace PÂTISSERIE グレイス」（地名を入れるため）。
+ * 例外：/recruit は「◯◯｜春日井 Grace PÂTISSERIE グレイス」（地名を入れるため）。
  */
 export const TITLE_SUFFIX = 'Grace PÂTISSERIE グレイス'
 

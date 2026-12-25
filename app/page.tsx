@@ -1,13 +1,11 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { useXmasReservationOpen } from '@/lib/hooks/useXmasReservationOpen'
 import Image from 'next/image'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
 import { SHOW_HALLCAKE_RESERVE, RESERVATION_ENTRY_URL, RESERVATION_LABEL } from '@/lib/reservation'
 import { ONLINE_SHOP_URL, ONLINE_SHOP_LABEL } from '@/lib/onlineShop'
-import { ChristmasBanner } from '@/components/home/ChristmasBanner'
 import { getSpecialStatus, type SpecialStatus } from '@/lib/specialHours'
 import { isRegularOpen, type RegularHours } from '@/lib/businessHours'
 import { useBusinessHours } from '@/components/BusinessHoursProvider'
@@ -299,7 +297,6 @@ export default function HomePage() {
   const { phase } = usePhase()
   const hours = useBusinessHours()
   const phases = buildPhases(hours)
-  const xmasOpen = useXmasReservationOpen()
   // 開業当日（2026-10-15・日本時間）だけ朝の案内を差し替える。SSRとの不一致を避けるためクライアントで判定
   const [isOpeningDay, setIsOpeningDay] = useState(false)
   useEffect(() => {
@@ -407,18 +404,6 @@ export default function HomePage() {
               美しい暮らしには、お菓子がある。
             </p>
 
-            {/* クリスマスケーキ予約の帯（2026-11-02 河村指示で「Now Open」から差し替え。紹介ページ /christmas へのリンク）
-                注意：11/7のオンラインショップ公開PRで「オープンしました」表記に戻さないこと */}
-            <a
-              className="hero-open hero-open-link rise"
-              data-d="4"
-              href="/christmas"
-            >
-              Christmas Cake
-              <span className="date">{xmasOpen ? 'クリスマスケーキ　予約受付中' : 'クリスマスケーキ　予約受付は終了しました'}</span>
-              <span className="sub">お受け取り 12月22日（火）〜25日（金）</span>
-            </a>
-
             {/* 店の種類（2026-10-14 追加） */}
             {/* ページの h1。店名は読み上げ・検索用に視覚的に隠して添える（見た目は従来の段落と同じ） */}
             <h1 className="hero-descriptor rise" data-d="4">
@@ -430,9 +415,6 @@ export default function HomePage() {
           {/* スクロールキュー */}
           <div className="scroll-cue">SCROLL</div>
         </section>
-
-        {/* ===== クリスマスケーキ予約バナー（2026-11-02 追加） ===== */}
-        <ChristmasBanner />
 
         {/* ===== 年末年始のお知らせ（YEAR_END_NOTICE_LAST_DAY まで表示） ===== */}
         {showYearEndNotice && (
