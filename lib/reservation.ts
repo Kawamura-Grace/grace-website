@@ -20,4 +20,4 @@ export const RESERVATION_LABEL = 'ホールケーキのご予約'
 export const RESERVATION_LEGAL_URL = `${RESERVATION_URL}/s/transaction-policy`
 export const RESERVATION_LEGAL_LABEL = '特定商取引法に基づく表記'
 // 受付の条件（予約サイトの特定商取引法表記「申込みの有効期限」と同じ内容）
-export const RESERVATION_NOTE = 'お受け取り希望日の3暦日前の19:30までにご予約ください（例：土曜日のお受け取りは水曜日の19:30まで）。店頭でのお受け取りです。'
+export const RESERVATION_NOTE = 'お受け取り希望日の2暦日前の19:30までにご予約ください（例：土曜日のお受け取りは木曜日の19:30まで）。店頭でのお受け取りです。'
